@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-dark bg-dark shadow-sm mb-4">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1 fw-bold text-primary">MyDashboard</span>
+            <form action="{% url 'logout' %}" method="post" class="m-0">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger btn-sm px-3" style="border-radius: 6px;">Chiqish</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row g-4">
+            
+            <div class="col-12">
+                <div class="p-4 bg-white shadow-sm rounded-4 border-start border-primary border-5">
+                    <h2 class="fw-bold">Xush kelibsiz, <span class="text-primary">{{ request.user.username }}</span>! 👋</h2>
+                    <p class="text-muted mb-0">Tizimga muvaffaqiyatli kirdingiz. Quyida sizning boshqaruv panelingiz.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 rounded-4 text-center p-3">
+                    <div class="card-body">
+                        <h6 class="text-muted text-uppercase small">Foydalanuvchi turi</h6>
+                        <h3 class="fw-bold text-dark mt-2">Standard</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 rounded-4 text-center p-3">
+                    <div class="card-body">
+                        <h6 class="text-muted text-uppercase small">Xavfsizlik holati</h6>
+                        <h3 class="fw-bold text-success mt-2">Himoyalangan</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0 rounded-4 text-center p-3">
+                    <div class="card-body">
+                        <h6 class="text-muted text-uppercase small">Loyiha versiyasi</h6>
+                        <h3 class="fw-bold text-warning mt-2">v1.0.0</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

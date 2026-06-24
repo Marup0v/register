@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tizimga kirish</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #f4f6f9; display: flex; align-items: center; justify-content: center; height: 100vh; width: 100vw; overflow: hidden; }
+        .card { background: white; padding: 40px 30px; width: 100%; max-width: 380px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); position: relative; }
+        h3 { text-align: center; margin-bottom: 20px; color: #0d6efd; font-size: 24px; font-weight: bold; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: #495057; font-size: 14px; font-weight: 600; }
+        
+        input { width: 100%; padding: 12px 14px; border: 1px solid #ced4da; border-radius: 10px; font-size: 15px; outline: none; }
+        input:focus { border-color: #0d6efd; box-shadow: 0 0 0 4px rgba(13,110,253,0.15); }
+        
+        /* Qizil xatolik xabari uchun stil */
+        .error-msg { background-color: #f8d7da; color: #842029; padding: 10px; border-radius: 8px; font-size: 13px; margin-bottom: 20px; text-align: center; border: 1px solid #f5c2c7; }
+        
+        .action-area { margin-top: 35px; height: 50px; position: relative; }
+        button { width: 100%; padding: 13px; background-color: #0d6efd; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; position: absolute; left: 0; top: 0; transition: transform 0.2s ease-out; }
+        button:hover { background-color: #0b5ed7; }
+        .text-center { text-align: center; margin-top: 25px; font-size: 14px; color: #6c757d; }
+        .text-center a { color: #0d6efd; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h3>Tizimga kirish</h3>
+        
+        {% if form.errors %}
+            <div class="error-msg">
+                Foydalanuvchi nomi yoki parol xato!
+            </div>
+        {% endif %}
+
+        <form method="post" id="loginForm">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label>Foydalanuvchi nomi</label>
+                <input type="text" name="username" class="input-field" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Parol</label>
+                <input type="password" name="password" class="input-field" required>
+            </div>
+
+            <div class="action-area">
+                <button type="submit" id="submitBtn">Kirish</button>
+            </div>
+        </form>
+        <div class="text-center">
+            <p>Akkountingiz yo'qmi? <a href="{% url 'register' %}">Ro'yxatdan o'tish</a></p>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('submitBtn');
+        const inputs = document.querySelectorAll('.input-field');
+
+        function isFormValid() {
+            let valid = true;
+            inputs.forEach(input => { if (!input.value.trim()) valid = false; });
+            return valid;
+        }
+
+        btn.addEventListener('mouseenter', function() {
+            if (!isFormValid()) {
+                const maxX = 120; const maxY = 100;
+                const randomX = Math.floor(Math.random() * Math.random() * maxX * 2) - maxX;
+                const randomY = Math.floor(Math.random() * Math.random() * maxY * 2) - maxY;
+                btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('input', () => {
+            if (isFormValid()) btn.style.transform = 'translate(0px, 0px)';
+        });
+    </script>
+</body>
+</html>
